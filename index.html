@@ -23,7 +23,7 @@
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
-body { font-family: 'Jost', sans-serif; background: #FFFFFF; color: var(--text); line-height: 1.6; overflow-x: hidden; width: 100%; font-weight: 300; letter-spacing: 0.02em; font-size: 16px; }
+body { font-family: 'Jost', sans-serif; background: #FFFFFF; color: var(--text); line-height: 1.6; overflow-x: hidden; width: 100%; max-width: 100%; font-weight: 300; letter-spacing: 0.02em; font-size: 16px; }
 h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
 img { max-width: 100%; height: auto; display: block; }
 a { text-decoration: none; color: inherit; }
@@ -32,18 +32,18 @@ ul { list-style: none; }
 ::selection { background: var(--gold); color: var(--white); }
 ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-track { background: var(--bg-light); } ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; border: 2px solid var(--white); }
 .container { width: 100%; max-width: 1500px; margin: 0 auto; padding: 0 4rem; }
-section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
+section { padding: clamp(3rem, 6vw, 6rem) 0; position: relative; }
 .eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.35em; color: var(--gold-dark); margin-bottom: 1.5rem; }
 .eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
-.section-title { font-size: clamp(2.5rem, 7vw, 6rem); margin-bottom: 1.5rem; color: var(--text); }
+.section-title { font-size: clamp(2.2rem, 7vw, 5rem); margin-bottom: 1.5rem; color: var(--text); }
 .section-title em { font-style: italic; color: var(--gold-dark); font-weight: 500; }
-.section-subtitle { font-size: 1.2rem; color: var(--text-soft); max-width: 680px; margin-bottom: 5rem; font-weight: 300; line-height: 1.8; }
-.section-header { margin-bottom: 5rem; }
+.section-subtitle { font-size: 1.1rem; color: var(--text-soft); max-width: 680px; margin-bottom: 4rem; font-weight: 300; line-height: 1.8; }
+.section-header { margin-bottom: 4rem; }
 .section-header.center { text-align: center; }
 .section-header.center .section-subtitle { margin-left: auto; margin-right: auto; }
 .section-header.center .eyebrow { justify-content: center; }
 .section-header.center .eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--gold); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.8rem; padding: 1.2rem 2.5rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; border-radius: 2px; transition: all 0.4s var(--ease); position: relative; overflow: hidden; white-space: nowrap; min-height: 48px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.8rem; padding: 1.2rem 2.5rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; border-radius: 2px; transition: all 0.4s var(--ease); position: relative; overflow: hidden; white-space: nowrap; min-height: 48px; cursor: pointer; }
 .btn-primary { background: var(--text); color: var(--white); border: 1px solid var(--text); }
 .btn-primary:hover { background: #000; transform: translateY(-3px); box-shadow: 0 20px 40px rgba(20, 24, 21, 0.35); }
 .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--gold); }
@@ -76,18 +76,18 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .navbar { position: fixed; top: 38px; left: 0; width: 100%; z-index: 1000; padding: 1.5rem 0; transition: all 0.4s var(--ease); }
 .navbar.scrolled { background: var(--glass-strong); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(189, 155, 96, 0.08); padding: 1rem 0; border-bottom: 1px solid var(--gold); top: 0; }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-.logo { display: flex; align-items: center; gap: 0.6rem; }
+.logo { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
 .logo-img { height: 50px; width: auto; object-fit: contain; transition: height 0.4s var(--ease); }
 .navbar.scrolled .logo-img { height: 40px; }
 .nav-links { display: flex; gap: 3rem; align-items: center; }
-.nav-links a { font-size: 0.85rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); position: relative; padding: 0.25rem 0; transition: color 0.3s var(--ease); }
+.nav-links a { font-size: 0.85rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); position: relative; padding: 0.25rem 0; transition: color 0.3s var(--ease); cursor: pointer; }
 .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.4s var(--ease); }
 .nav-links a:hover { color: var(--gold-dark); } .nav-links a:hover::after { width: 100%; }
 .nav-actions { display: flex; gap: 1rem; align-items: center; }
-.nav-icon { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--text); font-size: 1rem; transition: all 0.3s var(--ease); position: relative; border: 1px solid transparent; }
+.nav-icon { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--text); font-size: 1rem; transition: all 0.3s var(--ease); position: relative; border: 1px solid transparent; background: transparent; }
 .nav-icon:hover { background: var(--bg-light); color: var(--gold-dark); border-color: var(--gold); }
 .cart-count { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; background: var(--gold); color: var(--white); border-radius: 50%; font-size: 0.65rem; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid var(--white); }
-.hamburger { display: none; flex-direction: column; gap: 5px; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid transparent; z-index: 1001; }
+.hamburger { display: none; flex-direction: column; gap: 5px; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid transparent; z-index: 1001; background: transparent; }
 .hamburger span { width: 22px; height: 2px; background: var(--text); transition: all 0.3s var(--ease); }
 .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--gold); }
 .hamburger.active span:nth-child(2) { opacity: 0; }
@@ -97,10 +97,23 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .menu-overlay.active { opacity: 1; visibility: visible; }
 .mobile-menu { position: fixed; top: 0; right: -100%; width: 100%; max-width: 320px; height: 100vh; background: var(--white); z-index: 999; padding: 6rem 2rem 3rem; transition: right 0.5s var(--ease); border-left: 1px solid var(--gold); box-shadow: -10px 0 40px rgba(0,0,0,0.1); }
 .mobile-menu.active { right: 0; }
-.mobile-menu a { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--text); padding: 1rem 0; border-bottom: 1px solid rgba(189, 155, 96, 0.2); transition: color 0.3s var(--ease); }
+.mobile-menu a { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--text); padding: 1rem 0; border-bottom: 1px solid rgba(189, 155, 96, 0.2); transition: color 0.3s var(--ease); cursor: pointer; }
 .mobile-menu a:hover { color: var(--gold); }
 
-.marquee-section { padding: 3rem 0; background: #FFFFFF; overflow: hidden; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+.page-view { display: none; animation: fadeIn 0.5s ease; }
+.page-view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.hero-banner { padding: 8rem 0 3rem; background: transparent; position: relative; }
+.banner-box { position: relative; width: 100%; height: clamp(300px, 50vw, 550px); border-radius: var(--radius-lg); overflow: hidden; border: 2px solid var(--gold); box-shadow: var(--shadow-md); }
+.banner-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s var(--ease); }
+.banner-box:hover img { transform: scale(1.05); }
+.banner-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(20, 24, 21, 0.85) 0%, rgba(20, 24, 21, 0.5) 50%, transparent 100%); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(1.5rem, 5vw, 5rem); }
+.banner-overlay .eyebrow { color: var(--gold-light); margin-bottom: 1.5rem; }
+.banner-overlay .eyebrow::before { background: var(--gold-light); }
+.banner-overlay p { color: rgba(255,255,255,0.9); max-width: 450px; font-size: 1.1rem; margin-bottom: 2.5rem; text-shadow: 0 2px 8px rgba(0,0,0,0.4); line-height: 1.6; }
+
+.marquee-section { padding: 2rem 0; background: #FFFFFF; overflow: hidden; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
 .marquee-row { display: flex; overflow: hidden; user-select: none; margin: 0.5rem 0; }
 .marquee-track { display: flex; gap: 5rem; white-space: nowrap; flex-shrink: 0; animation: scroll-left 30s linear infinite; will-change: transform; }
 .marquee-row.reverse .marquee-track { animation: scroll-right 40s linear infinite; }
@@ -108,37 +121,6 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .marquee-track span::after { content: '✦'; font-size: 1.5rem; color: var(--gold); font-style: normal; }
 @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes scroll-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-
-.hero { min-height: 100vh; padding: 12rem 0 8rem; position: relative; overflow: hidden; background: transparent; }
-.hero-inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: center; position: relative; }
-.hero-content { position: relative; z-index: 2; }
-.hero-eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1.5rem; background: var(--bg-light); border: 1px solid var(--gold); border-radius: 100px; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 2.5rem; }
-.hero-eyebrow .dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; }
-.hero h1 { font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 300; margin-bottom: 2rem; } .hero h1 em { font-style: italic; color: var(--gold-dark); font-weight: 400; }
-.hero p { font-size: 1.25rem; color: var(--text-soft); max-width: 550px; margin-bottom: 3rem; line-height: 1.8; }
-.hero-actions { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 5rem; }
-.hero-stats { display: flex; gap: 4rem; padding-top: 3rem; border-top: 1px solid var(--gold); }
-.hero-stat .num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--gold-dark); display: block; line-height: 1; }
-.hero-stat .label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.75rem; }
-.hero-visual { position: relative; height: 720px; }
-.hero-product { position: absolute; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 30px 60px rgba(189, 155, 96, 0.15); border: 2px solid var(--gold); }
-.hero-product img { width: 100%; height: 100%; object-fit: cover; }
-.hero-product-1 { width: 400px; height: 540px; top: 0; right: 10%; z-index: 2; }
-.hero-product-2 { width: 280px; height: 340px; bottom: 40px; left: 0; z-index: 3; border: 10px solid var(--white); box-shadow: 0 30px 60px rgba(20, 24, 21, 0.15); }
-.hero-product-3 { width: 200px; height: 250px; bottom: 0; right: 0; z-index: 1; background: var(--gold); display: flex; align-items: center; justify-content: center; color: var(--white); text-align: center; padding: 1.5rem; border: 1px solid var(--gold-light); }
-.hero-product-3 h3 { font-size: 1.8rem; margin-bottom: 0.5rem; } .hero-product-3 p { font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.4; }
-
-/* NEW: Banner Section Styles */
-.hero-banner { padding: 2rem 0 6rem; background: transparent; }
-.banner-box { position: relative; width: 100%; height: clamp(300px, 50vw, 550px); border-radius: var(--radius-lg); overflow: hidden; border: 2px solid var(--gold); box-shadow: var(--shadow-md); }
-.banner-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s var(--ease); }
-.banner-box:hover img { transform: scale(1.05); }
-.banner-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(20, 24, 21, 0.85) 0%, rgba(20, 24, 21, 0.5) 50%, transparent 100%); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(1.5rem, 5vw, 5rem); }
-.banner-overlay .eyebrow { color: var(--gold-light); margin-bottom: 1.5rem; }
-.banner-overlay .eyebrow::before { background: var(--gold-light); }
-.banner-overlay h2 { color: #fff; font-size: clamp(2rem, 5vw, 4.2rem); margin-bottom: 1.5rem; font-weight: 400; line-height: 1.1; text-shadow: 0 4px 15px rgba(0,0,0,0.4); max-width: 600px; }
-.banner-overlay h2 em { color: var(--gold-light); font-weight: 500; }
-.banner-overlay p { color: rgba(255,255,255,0.9); max-width: 450px; font-size: 1.1rem; margin-bottom: 2.5rem; text-shadow: 0 2px 8px rgba(0,0,0,0.4); line-height: 1.6; }
 
 .products { background: transparent; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 2.5rem; align-items: stretch; }
@@ -152,10 +134,10 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .product-badge { position: absolute; bottom: 1.5rem; left: 1.5rem; padding: 0.4rem 1rem; background: var(--white); border: 1px solid var(--gold); border-radius: 2px; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dark); font-weight: 500; z-index: 2; }
 .product-badge.sale { background: var(--text); color: var(--white); border-color: var(--text); }
 .product-badge.new { background: var(--gold); color: var(--white); border-color: var(--gold); }
-.wishlist-btn { position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold-dark); font-size: 1rem; transition: all 0.3s var(--ease); opacity: 0; transform: translateY(-8px); z-index: 2; }
+.wishlist-btn { position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold-dark); font-size: 1rem; transition: all 0.3s var(--ease); opacity: 0; transform: translateY(-8px); z-index: 2; cursor: pointer; }
 .product-card:hover .wishlist-btn { opacity: 1; transform: translateY(0); }
 .wishlist-btn:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
-.product-quick-add { width: 100%; margin-top: 1.5rem; padding: 1.1rem; background: var(--text); color: var(--white); border: 1px solid var(--text); border-radius: 2px; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500; transition: opacity 0.4s var(--ease), background 0.3s var(--ease); min-height: 48px; opacity: 0; pointer-events: none; }
+.product-quick-add { width: 100%; margin-top: 1.5rem; padding: 1.1rem; background: var(--text); color: var(--white); border: 1px solid var(--text); border-radius: 2px; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500; transition: opacity 0.4s var(--ease), background 0.3s var(--ease); min-height: 48px; opacity: 0; pointer-events: none; cursor: pointer; }
 .product-card:hover .product-quick-add { opacity: 1; pointer-events: auto; }
 .product-quick-add:hover { background: #000; }
 .product-info { padding: 2rem; width: 100%; display: flex; flex-direction: column; flex-grow: 1; cursor: pointer; }
@@ -164,20 +146,6 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .product-rating { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-muted); }
 .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; }
 .product-price { display: flex; align-items: center; gap: 0.75rem; font-size: 1.3rem; color: var(--text); font-weight: 500; margin-top: auto; }
-
-.before-after { background: transparent; overflow: hidden; }
-.ba-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: center; }
-.ba-slider { position: relative; aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 30px 60px rgba(189, 155, 96, 0.15); user-select: none; border: 2px solid var(--gold); width: 100%; }
-.ba-slider img { width: 100%; height: 100%; object-fit: cover; }
-
-.ingredients { background: transparent; position: relative; overflow: hidden; }
-.ingredients-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
-.ingredient-card { background: var(--white); border: 1px solid var(--gold); border-radius: var(--radius-md); padding: 4rem 2rem; text-align: center; transition: all 0.5s var(--ease); position: relative; overflow: hidden; width: 100%; }
-.ingredient-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(189, 155, 96, 0.2); border-color: var(--gold-dark); }
-.ingredient-icon { width: 80px; height: 80px; margin: 0 auto 2rem; border-radius: 50%; background: var(--white); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; transition: transform 0.5s var(--ease); }
-.ingredient-card:hover .ingredient-icon { transform: rotate(15deg) scale(1.1); background: var(--gold); border-color: var(--gold); }
-.ingredient-card:hover .ingredient-icon svg { color: var(--white); }
-.ingredient-icon svg { width: 40px; height: 40px; color: var(--gold-dark); transition: color 0.3s; }
 
 .reviews { background: transparent; overflow: hidden; }
 .reviews-slider { position: relative; overflow: hidden; mask-image: linear-gradient(90deg, transparent, white 5%, white 95%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, white 5%, white 95%, transparent); }
@@ -196,14 +164,10 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .form-input { width: 100%; padding: 1.2rem 1.2rem; background: var(--bg-light); border: 1px solid var(--gold); border-radius: 4px; font-family: inherit; font-size: 1.1rem; color: var(--text); transition: border-color 0.3s var(--ease); }
 .form-input:focus { outline: none; border-color: var(--gold-dark); background: var(--white); box-shadow: 0 0 0 4px rgba(189, 155, 96, 0.1); }
 
-.faq { background: transparent; }
-.faq-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
-.faq-item { background: var(--white); border: 1px solid var(--gold); border-radius: var(--radius-md); overflow: hidden; transition: all 0.4s var(--ease); width: 100%; }
-.faq-item.active { box-shadow: 0 20px 50px rgba(189, 155, 96, 0.15); border-color: var(--gold-dark); }
-.faq-question { width: 100%; padding: 2rem 2.5rem; display: flex; align-items: center; justify-content: space-between; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--text); text-align: left; transition: color 0.3s var(--ease); min-height: 48px; }
-.faq-question:hover { color: var(--gold-dark); }
-.faq-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--white); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--gold-dark); transition: all 0.4s var(--ease); flex-shrink: 0; }
-.faq-item.active .faq-icon { background: var(--gold); color: var(--white); border-color: var(--gold); transform: rotate(45deg); }
+.before-after { background: transparent; overflow: hidden; }
+.ba-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: center; }
+.ba-slider { position: relative; aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 30px 60px rgba(189, 155, 96, 0.15); user-select: none; border: 2px solid var(--gold); width: 100%; }
+.ba-slider img { width: 100%; height: 100%; object-fit: cover; }
 
 .newsletter { padding: 6rem 0; background: transparent; }
 .newsletter-inner { background: var(--white); border: 1px solid var(--gold); border-radius: var(--radius-lg); padding: 8rem 4rem; text-align: center; position: relative; overflow: hidden; box-shadow: 0 15px 50px rgba(189, 155, 96, 0.08); width: 100%; }
@@ -217,21 +181,30 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .insta-item:hover { box-shadow: 0 10px 30px rgba(189, 155, 96, 0.25); border-color: var(--gold-dark); }
 .insta-item:hover img { transform: scale(1.1); }
 
+/* Shop Location Section CSS */
+.location-section { background: var(--bg-light); }
+.location-cards { display: flex; justify-content: center; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+.location-card { display: flex; align-items: flex-start; gap: 1rem; background: var(--white); padding: 1.5rem 2rem; border-radius: var(--radius-md); border: 1px solid var(--gold); box-shadow: var(--shadow-soft); }
+.location-card i { color: var(--gold); font-size: 1.5rem; margin-top: 0.25rem; }
+.location-card h4 { font-size: 1.1rem; margin-bottom: 0.25rem; font-family: 'Jost', sans-serif; font-weight: 500; }
+.location-card p { color: var(--text-soft); font-size: 0.95rem; }
+.map-container { height: 450px; border-radius: var(--radius-lg); overflow: hidden; border: 2px solid var(--gold); box-shadow: var(--shadow-md); }
+.map-container iframe { width: 100%; height: 100%; border: 0; }
+
 .footer { background: var(--bg-light); color: var(--text-soft); padding: 8rem 0 3rem; border-top: 1px solid var(--gold); }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 4rem; margin-bottom: 5rem; }
 .footer-brand .logo { margin-bottom: 2rem; display: block; }
 .footer-brand .logo-img { height: 60px; }
 .footer h4 { color: var(--text) !important; margin-bottom: 1.5rem; font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
-.footer a { color: var(--text-soft) !important; transition: color 0.3s; } .footer a:hover { color: var(--gold-dark) !important; }
+.footer a { color: var(--text-soft) !important; transition: color 0.3s; cursor: pointer; } .footer a:hover { color: var(--gold-dark) !important; }
 .footer ul { display: flex; flex-direction: column; gap: 0.85rem; }
 .footer-social { display: flex; gap: 0.75rem; margin-top: 2rem; }
 .footer-social a { width: 44px; height: 44px; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; border: 1px solid var(--gold) !important; color: var(--gold-dark) !important; transition: all 0.3s; }
 .footer-social a:hover { background: var(--gold) !important; color: var(--white) !important; }
 .footer-bottom { padding-top: 3rem; border-top: 1px solid var(--gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; font-size: 0.9rem; color: var(--text-muted); }
 .footer-bottom-links { display: flex; gap: 2rem; }
-.footer-payments { display: flex; gap: 1rem; font-size: 1.8rem; color: var(--text-muted); opacity: 0.7; }
 
-.back-top { position: fixed; bottom: 2.5rem; right: 2.5rem; width: 55px; height: 55px; border-radius: 50%; background: var(--gold); color: var(--white); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; z-index: 900; opacity: 0; visibility: hidden; transform: translateY(20px); transition: all 0.4s var(--ease); box-shadow: var(--shadow-md); }
+.back-top { position: fixed; bottom: 2.5rem; right: 2.5rem; width: 55px; height: 55px; border-radius: 50%; background: var(--gold); color: var(--white); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; z-index: 900; opacity: 0; visibility: hidden; transform: translateY(20px); transition: all 0.4s var(--ease); box-shadow: var(--shadow-md); cursor: pointer; }
 .back-top:hover { background: var(--gold-dark); border-color: var(--gold-dark); transform: translateY(-3px); }
 .whatsapp-float { position: fixed; bottom: 2.5rem; left: 2.5rem; width: 60px; height: 60px; background-color: #25D366; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; z-index: 900; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); transition: transform 0.3s ease; }
 .whatsapp-float:hover { background-color: #128C7E; transform: scale(1.1); color: #fff; }
@@ -240,7 +213,6 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 .reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; } .reveal-delay-3 { transition-delay: 0.3s; }
 
-/* === PRODUCT DETAIL PAGE CSS === */
 .product-page { position: fixed; inset: 0; background: var(--bg-pearl); z-index: 9700; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease); }
 .product-page.active { opacity: 1; visibility: visible; }
 .pp-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; max-width: 1200px; margin: 5rem auto; align-items: center; }
@@ -254,7 +226,6 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .pp-close { position: fixed; top: 2rem; right: 2rem; z-index: 9800; background: var(--text); color: var(--white); width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--text); font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s var(--ease); }
 .pp-close:hover { background: var(--gold); border-color: var(--gold); transform: rotate(90deg); }
 
-/* === CHECKOUT FORM MODAL CSS === */
 .checkout-overlay { position: fixed; inset: 0; background: rgba(20, 24, 21, 0.85); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; visibility: hidden; transition: opacity 0.4s var(--ease), visibility 0.4s var(--ease); backdrop-filter: blur(8px); }
 .checkout-overlay.active { opacity: 1; visibility: visible; }
 .checkout-card { background: var(--white); border-radius: var(--radius-lg); max-width: 450px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2.5rem 2rem; box-shadow: var(--shadow-lg); border: 1px solid var(--gold); text-align: center; position: relative; }
@@ -263,49 +234,40 @@ section { padding: clamp(4rem, 8vw, 8rem) 0; position: relative; }
 .checkout-card .form-group { text-align: left; margin-bottom: 1.25rem; }
 .checkout-card .form-input { padding: 0.85rem 1rem; font-size: 0.95rem; }
 .checkout-card .btn { width: 100%; margin-top: 0.5rem; }
-.close-modal { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.8rem; color: var(--text-muted); cursor: pointer; transition: color 0.3s; line-height: 1; z-index: 10; }
+.close-modal { position: absolute; top: 1rem; right: 1rem; background: transparent; border: none; font-size: 1.8rem; color: var(--text-muted); cursor: pointer; transition: color 0.3s; line-height: 1; z-index: 10; }
 .close-modal:hover { color: var(--text); }
 
 select.form-input {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A68A4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1.2rem;
-  padding-right: 2.5rem;
+  background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.2rem; padding-right: 2.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-@media (max-width: 1200px) { .container { padding: 0 3rem; } .hero-inner { grid-template-columns: 1fr; gap: 4rem; } .hero-visual { height: 600px; margin-top: 2rem; } }
-@media (max-width: 1024px) { .ba-inner, .rating-inner { grid-template-columns: 1fr; gap: 4rem; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; } .nav-links { display: none; } .hamburger { display: flex; } .navbar { top: 0; } }
+@media (max-width: 1200px) { .container { padding: 0 3rem; } .ba-inner, .rating-inner { grid-template-columns: 1fr; gap: 4rem; } }
+@media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; } .nav-links { display: none; } .hamburger { display: flex; } .navbar { top: 0; } }
 @media (max-width: 768px) {
-  section { padding: 4rem 0 !important; } .section-header { margin-bottom: 3rem; } .section-title { font-size: 2rem; margin-bottom: 0.5rem; } .section-subtitle { font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; }
+  section { padding: 3rem 0 !important; } .section-header { margin-bottom: 3rem; } .section-title { font-size: 2rem; margin-bottom: 0.5rem; } .section-subtitle { font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; }
   .container { padding: 0 1.25rem; } .mobile-menu { width: 100%; max-width: 300px; padding: 5rem 1.5rem 2rem; } .mobile-menu a { font-size: 1.5rem; padding: 0.75rem 0; }
   .logo-img { height: 40px; } .navbar.scrolled { border-bottom: none !important; }
-  .hero { padding: 6rem 0 3rem; text-align: center; } .hero-content { display: flex; flex-direction: column; align-items: center; } .hero-eyebrow { margin-left: auto; margin-right: auto; } .hero h1 { font-size: 2.4rem; margin-bottom: 1.5rem; } .hero p { font-size: 1.05rem; max-width: 100%; margin-bottom: 2rem; }
-  .hero-actions { width: 100%; flex-direction: column; gap: 1rem; margin-bottom: 3rem; } .hero-actions .btn { width: 100%; } .hero-visual { height: 280px; max-width: 280px; margin: 0 auto 2rem; } .hero-product { border: none; } .hero-product-1 { width: 60%; height: 60%; right: 5%; top: 0; } .hero-product-2 { width: 40%; height: 40%; left: 5%; bottom: 10%; border: 5px solid var(--white); } .hero-product-3 { width: 30%; height: 30%; right: 10%; bottom: 5%; border: none; } .hero-stats { width: 100%; justify-content: space-around; gap: 1rem; padding-top: 2rem; border-top: none !important; } .hero-stat .num { font-size: 1.8rem; } .hero-stat .label { font-size: 0.65rem; }
-  
-  /* NEW: Banner Mobile Adjustments */
-  .hero-banner { padding: 1rem 0 3rem; }
+  .hero-banner { padding: 6rem 0 2rem; }
   .banner-box { height: clamp(350px, 70vw, 450px); }
   .banner-overlay { background: linear-gradient(to bottom, rgba(20, 24, 21, 0.8) 0%, rgba(20, 24, 21, 0.6) 100%); padding: 2rem 1.5rem; align-items: center; text-align: center; }
   .banner-overlay .eyebrow { justify-content: center; }
   .banner-overlay .eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--gold-light); }
-
-  .features-grid, .ingredients-grid, .ba-inner, .rating-inner, .footer-grid, .contact-inner { grid-template-columns: 1fr !important; gap: 1.5rem; } .insta-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-  .rating-form, .faq-item, .welcome-card, .premium-contact-card, .newsletter-inner { width: 100%; padding: 1.5rem; } .review-card { flex: 0 0 85%; padding: 1.5rem; } .rating-big { font-size: 5rem; } .newsletter-inner { padding: 3rem 1rem; } #newsletterForm { flex-direction: column; gap: 0.75rem; } #newsletterForm .form-input { width: 100%; margin-bottom: 0; }
+  .features-grid, .ba-inner, .rating-inner, .footer-grid, .contact-inner { grid-template-columns: 1fr !important; gap: 1.5rem; } .insta-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .rating-form, .welcome-card, .newsletter-inner { width: 100%; padding: 1.5rem; } .review-card { flex: 0 0 85%; padding: 1.5rem; } .rating-big { font-size: 5rem; } .newsletter-inner { padding: 3rem 1rem; } #newsletterForm { flex-direction: column; gap: 0.75rem; } #newsletterForm .form-input { width: 100%; margin-bottom: 0; }
   .top-bar { display: none; } .navbar { top: 0; padding: 1rem 0; } .footer-grid { text-align: center; gap: 2.5rem; } .footer-brand .logo { justify-content: center; } .footer-social { justify-content: center; } .footer-bottom { flex-direction: column; text-align: center; }
   .product-quick-add { opacity: 1; pointer-events: auto; }
   .pp-inner { grid-template-columns: 1fr; gap: 2rem; margin: 2rem auto; } .pp-close { top: 1rem; right: 1rem; width: 40px; height: 40px; font-size: 1.2rem; }
   .marquee-section { border-top: none !important; border-bottom: none !important; }
   .welcome-image { border-bottom: none !important; }
+  .map-container { height: 300px; }
 }
 @media (max-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: stretch; } .product-info { padding: 1rem; } .product-name { font-size: 1.1rem; } .product-category { font-size: 0.6rem; margin-bottom: 0.5rem; } .product-rating { font-size: 0.7rem; margin-bottom: 0.5rem; } .stars { font-size: 0.7rem; } .product-price { font-size: 1rem; } .product-quick-add { padding: 0.75rem; font-size: 0.65rem; letter-spacing: 0.15em; margin-top: 1rem; min-height: 44px; } .product-badge { bottom: 0.5rem; left: 0.5rem; padding: 0.2rem 0.5rem; font-size: 0.6rem; } .wishlist-btn { top: 0.5rem; right: 0.5rem; width: 32px; height: 32px; font-size: 0.8rem; } }
-@media (max-width: 414px) { .hero h1 { font-size: 2.2rem; } .section-title { font-size: 1.9rem; } .btn { padding: 1rem 1.5rem; font-size: 0.75rem; min-height: 46px; } .feature-card { padding: 1.5rem; } .feature-card h3 { font-size: 1.4rem; } .feature-card p { font-size: 0.95rem; } }
-@media (max-width: 375px) { .container { padding: 0 1rem; } .hero h1 { font-size: 2rem; } .hero p { font-size: 1rem; } .section-title { font-size: 1.8rem; } .btn { padding: 0.9rem 1.2rem; font-size: 0.7rem; min-height: 44px; } .hero-visual { height: 250px; max-width: 250px; } .hero-stat .num { font-size: 1.6rem; } }
-@media (max-width: 359px) { .product-grid { grid-template-columns: 1fr !important; gap: 1.5rem; } .hero h1 { font-size: 1.8rem; } .section-title { font-size: 1.6rem; } .btn { padding: 0.8rem 1rem; font-size: 0.65rem; min-height: 42px; } .hero-visual { height: 220px; max-width: 220px; } .product-info { padding: 0.75rem; } .product-name { font-size: 1rem; } .product-price { font-size: 0.9rem; } }
+@media (max-width: 414px) { .section-title { font-size: 1.9rem; } .btn { padding: 1rem 1.5rem; font-size: 0.75rem; min-height: 46px; } }
+@media (max-width: 375px) { .container { padding: 0 1rem; } .section-title { font-size: 1.8rem; } .btn { padding: 0.9rem 1.2rem; font-size: 0.7rem; min-height: 44px; } }
+@media (max-width: 359px) { .product-grid { grid-template-columns: 1fr !important; gap: 1.5rem; } .section-title { font-size: 1.6rem; } .btn { padding: 0.8rem 1rem; font-size: 0.65rem; min-height: 42px; } .product-info { padding: 0.75rem; } .product-name { font-size: 1rem; } .product-price { font-size: 0.9rem; } }
 </style>
 </head>
 <body>
@@ -327,9 +289,12 @@ select.form-input {
 
 <nav class="navbar" id="navbar">
   <div class="container nav-inner">
-    <a href="index.html" class="logo"><img src="https://z-cdn-media.chatglm.cn/files/2d56caae-ee05-4f9a-9d6e-7966b5467397.png?auth_key=1884546801-3c666b58c2794526b3c4adfced31840a-0-fc075a88fa3442e2f99bd9a45872494f" alt="Pharma Vision" class="logo-img"></a>
+    <div class="logo" data-page="home"><img src="https://z-cdn-media.chatglm.cn/files/2d56caae-ee05-4f9a-9d6e-7966b5467397.png?auth_key=1884546801-3c666b58c2794526b3c4adfced31840a-0-fc075a88fa3442e2f99bd9a45872494f" alt="Pharma Vision" class="logo-img"></div>
     <ul class="nav-links">
-      <li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#products">Collection</a></li><li><a href="#reviews">Reviews</a></li>
+      <li><a data-page="home">Home</a></li>
+      <li><a data-page="shop">Shop</a></li>
+      <li><a data-page="collection">Collection</a></li>
+      <li><a data-page="reviews">Reviews</a></li>
       <li><a href="https://www.instagram.com/pharma.visionpakistan" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
       <li><a href="https://www.facebook.com/share/1G56ZMTkNX/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
     </ul>
@@ -341,151 +306,168 @@ select.form-input {
     </div>
   </div>
 </nav>
-<div class="mobile-menu" id="mobileMenu"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#products">Collection</a><a href="#reviews">Reviews</a></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a data-page="home">Home</a>
+  <a data-page="shop">Shop</a>
+  <a data-page="collection">Collection</a>
+  <a data-page="reviews">Reviews</a>
+</div>
 
-<section class="hero" id="home">
-  <div class="container hero-inner">
-    <div class="hero-content reveal">
-      <div class="hero-eyebrow"><span class="dot"></span> Advanced Skincare Collection</div>
-      <h1>The Science of <em>Radiant</em><br>Skin.</h1>
-      <p>Indulge in clinically crafted formulations where pharmaceutical precision meets botanical purity. Unveil your healthiest, most luminous skin.</p>
-      <div class="hero-actions">
-        <a href="#products" class="btn btn-primary">Explore Collection <i class="fas fa-arrow-right"></i></a>
-        <a href="#products" class="btn btn-outline">Our Philosophy</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><span class="num">50k+</span><span class="label">Devoted Clients</span></div>
-        <div class="hero-stat"><span class="num">100%</span><span class="label">Clinical Grade</span></div>
-        <div class="hero-stat"><span class="num">5</span><span class="label">Average Rating</span></div>
-      </div>
-    </div>
-    
-</section>
+<!-- ================= MULTI PAGE VIEWS ================= -->
 
-<!-- NEW: Large Skincare Banner Section below 50k Stats -->
-<section class="hero-banner">
-  <div class="container">
-    <div class="banner-box reveal">
-      <img src="https://i.pinimg.com/736x/5d/8c/01/5d8c0160afc3a3150e367256e063699d.jpg" alt="Luxury Pharma Vision Skincare" loading="lazy">
-      <div class="banner-overlay">
-        <div class="eyebrow">The Pharma Difference</div>
-        <h2>Crafted for <em>Radiance</em></h2>
-        <p>Indulge in clinically formulated skincare, where pharmaceutical precision meets botanical purity.</p>
-        <a href="#products" class="btn btn-gold">Explore Collection <i class="fas fa-arrow-right"></i></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="marquee-section" style="padding: 3rem 0;"><div class="marquee-row"><div class="marquee-track"><span>CLINICAL LUXURY</span><span>PURE BOTANICALS</span><span>DERMATOLOGIST TESTED</span><span>VISIBLE TRANSFORMATION</span><span>CLINICAL LUXURY</span><span>PURE BOTANICALS</span><span>DERMATOLOGIST TESTED</span><span>VISIBLE TRANSFORMATION</span></div></div></section>
-
-<section class="products" id="shop">
-  <div class="container">
-    <div class="section-header center reveal"><div class="eyebrow">Bestsellers</div><h2 class="section-title">Our Signature <em>Collection</em></h2><p class="section-subtitle">Loved by thousands, these meticulously formulated hero products deliver visible, lasting results—backed by clinical science and crafted with profound care.</p></div>
-    <div class="product-grid" id="popularGrid"></div>
-  </div>
-</section>
-
-<section class="products" id="products" style="background: transparent;">
-  <div class="container">
-    <div class="section-header center reveal"><div class="eyebrow">The Range</div><h2 class="section-title">Explore <em>Everything</em></h2><p class="section-subtitle">A complete ritual of cleansers, serums, treatments, and moisturizers. Each formula is thoughtfully designed to elevate your daily skincare practice into a moment of profound self-care.</p></div>
-    <div class="product-grid" id="productsGrid"></div>
-  </div>
-</section>
-
-<section class="before-after">
-  <div class="container ba-inner">
-    <div class="ba-content reveal">
-      <div class="eyebrow">Real Results</div><h2 class="section-title">Visible transformation<br>in <em>4 weeks</em></h2>
-      <p style="color: var(--text-soft); margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8;">Our signature Renewal Serum, formulated with a precise blend of retinol and bakuchiol, visibly diminishes fine lines, evens skin tone, and restores natural radiance. Discover the Pharma Skincarees difference.</p>
-      <a href="#products" class="btn btn-primary">Shop The Serum</a>
-    </div>
-    <div class="ba-slider reveal reveal-delay-2" id="baSlider"><img src="https://as1.ftcdn.net/v2/jpg/09/94/68/78/1000_F_994687833_SOj0bAFcNw98cYnxpbKPMvKKAcqkb42x.jpg" alt="Before and After using skincare" width="1000" height="750" loading="lazy" decoding="async"></div>
-  </div>
-</section>
-
-<section class="ingredients">
-  <div class="container">
-    <div class="section-header center reveal"><div class="eyebrow">Pure Formulations</div><h2 class="section-title">Hero <em>Ingredients</em></h2><p class="section-subtitle">Nature's most powerful actives, validated by clinical science and thoughtfully formulated at peak concentrations for optimal skin health.</p></div>
-    <div class="ingredients-grid">
-      <div class="ingredient-card reveal"><div class="ingredient-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8 C 20 20, 18 36, 24 50 L 40 50 C 46 36, 44 20, 32 8 Z"/><path d="M32 14 L 32 50"/></svg></div><h3>Retinol</h3><p>Accelerates cell renewal, smooths skin texture, and diminishes the visible signs of aging.</p></div>
-      <div class="ingredient-card reveal"><div class="ingredient-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="20"/><path d="M28 14 L 28 8 M 36 14 L 36 8"/></svg></div><h3>Vitamin C</h3><p>A potent antioxidant that brightens, evens skin tone, and shields against environmental aggressors.</p></div>
-      <div class="ingredient-card reveal"><div class="ingredient-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8 C 32 8, 18 22, 18 36 C 18 46, 24 54, 32 54 C 40 54, 46 46, 46 36 C 46 22, 32 8, 32 8 Z"/></svg></div><h3>Hyaluronic Acid</h3><p>Deeply hydrates and plumps the skin, holding up to 1,000 times its weight in moisture.</p></div>
-      <div class="ingredient-card reveal"><div class="ingredient-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20 Q 32 10, 48 20 L 48 48 Q 32 58, 16 48 Z"/><path d="M16 20 Q 24 28, 16 48 M 48 20 Q 40 28, 48 48"/></svg></div><h3>Green Tea</h3><p>Soothes and calms the skin while providing powerful antioxidant protection against free radicals.</p></div>
-      <div class="ingredient-card reveal"><div class="ingredient-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="6"/><circle cx="42" cy="22" r="6"/><circle cx="32" cy="40" r="6"/><path d="M22 22 L 32 40 M 42 22 L 32 40 M 22 22 L 42 22"/></svg></div><h3>Niacinamide</h3><p>Minimizes pore appearance, regulates sebum production, and fortifies the skin’s natural barrier.</p></div>
-      <div class="ingredient-card reveal"><div class="ingredient-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="10" width="12" height="44" rx="6"/><path d="M30 18 L 34 18 M 30 26 L 34 26"/></svg></div><h3>Peptides</h3><p>Micro-molecules that stimulate collagen synthesis, restoring firmness and elasticity.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="reviews" id="reviews">
-  <div class="container">
-    <div class="section-header center reveal"><div class="eyebrow">Testimonials</div><h2 class="section-title">Voices of <em>Transformation</em></h2><p class="section-subtitle">Authentic stories from our community. Real people, real results—transformations you can see and feel.</p></div>
-  </div>
-  <div class="reviews-slider reveal"><div class="reviews-track" id="reviewsTrack"></div></div>
-</section>
-
-<section class="rating-system">
-  <div class="container">
-    <div class="section-header center reveal"><div class="eyebrow">Customer Satisfaction</div><h2 class="section-title">Rated by <em>Thousands</em></h2></div>
-    <div class="rating-inner">
-      <div class="rating-display reveal">
-        <div class="rating-big">5<span>/5</span></div>
-        <div style="color: var(--gold); font-size: 1.8rem; letter-spacing: 0.15em; margin: 1rem 0;">★★★★★</div>
-        <div style="color: var(--text-soft); font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;">Based on 12,847 reviews</div>
-        <div id="ratingBreakdown" style="margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem; max-width: 450px; margin-left: auto; margin-right: auto;">
-          <div style="display: grid; grid-template-columns: 30px 1fr 50px; align-items: center; gap: 1rem;"><span style="font-size: 0.9rem; color: var(--text-soft);">5★</span><div style="height: 8px; background: var(--bg-light); border-radius: 100px; overflow: hidden;"><div class="fill" data-width="88" style="height: 100%; background: var(--gold); border-radius: 100px; width: 0; transition: width 1.5s var(--ease);"></div></div><span style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">11,308</span></div>
-          <div style="display: grid; grid-template-columns: 30px 1fr 50px; align-items: center; gap: 1rem;"><span style="font-size: 0.9rem; color: var(--text-soft);">4★</span><div style="height: 8px; background: var(--bg-light); border-radius: 100px; overflow: hidden;"><div class="fill" data-width="8" style="height: 100%; background: var(--gold); border-radius: 100px; width: 0; transition: width 1.5s var(--ease);"></div></div><span style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">1,027</span></div>
-          <div style="display: grid; grid-template-columns: 30px 1fr 50px; align-items: center; gap: 1rem;"><span style="font-size: 0.9rem; color: var(--text-soft);">3★</span><div style="height: 8px; background: var(--bg-light); border-radius: 100px; overflow: hidden;"><div class="fill" data-width="3" style="height: 100%; background: var(--gold); border-radius: 100px; width: 0; transition: width 1.5s var(--ease);"></div></div><span style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">385</span></div>
-          <div style="display: grid; grid-template-columns: 30px 1fr 50px; align-items: center; gap: 1rem;"><span style="font-size: 0.9rem; color: var(--text-soft);">2★</span><div style="height: 8px; background: var(--bg-light); border-radius: 100px; overflow: hidden;"><div class="fill" data-width="1" style="height: 100%; background: var(--gold); border-radius: 100px; width: 0; transition: width 1.5s var(--ease);"></div></div><span style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">128</span></div>
+<!-- 1. HOME PAGE -->
+<div class="page-view active" id="view-home">
+  <section class="hero-banner">
+    <div class="container">
+      <div class="banner-box reveal">
+        <img src="https://i.pinimg.com/736x/5d/8c/01/5d8c0160afc3a3150e367256e063699d.jpg" alt="Luxury Pharma Vision Skincare" loading="lazy">
+        <div class="banner-overlay">
+          <div class="eyebrow">The Pharma Difference</div>
+          <p>Indulge in clinically formulated skincare, where pharmaceutical precision meets botanical purity.</p>
+          <button class="btn btn-gold" data-page="shop">Shop Now <i class="fas fa-arrow-right"></i></button>
         </div>
       </div>
-      <div class="rating-form reveal reveal-delay-2">
-        <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">Share Your Journey</h3>
-        <p style="color: var(--text-soft); margin-bottom: 2.5rem;">Your insights help our community discover their perfect skincare match.</p>
-        <form id="ratingForm">
-          <div class="form-group"><label>Your Rating</label><div id="interactiveStars" style="display: flex; gap: 0.5rem; font-size: 2rem;"><i class="fas fa-star" data-rating="1" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i><i class="fas fa-star" data-rating="2" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i><i class="fas fa-star" data-rating="3" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i><i class="fas fa-star" data-rating="4" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i><i class="fas fa-star" data-rating="5" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i></div></div>
-          <div class="form-group"><label for="ratingName">Name</label><input type="text" class="form-input" id="ratingName" placeholder="Your name" required></div>
-          <div class="form-group"><label for="ratingEmail">Email</label><input type="email" class="form-input" id="ratingEmail" placeholder="you@example.com" required></div>
-          <div class="form-group"><label for="ratingMessage">Review</label><textarea class="form-input" id="ratingMessage" placeholder="Share your experience..." rows="4" required></textarea></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Review</button>
-        </form>
+    </div>
+  </section>
+
+  <section class="marquee-section" style="padding: 2rem 0;"><div class="marquee-row"><div class="marquee-track"><span>CLINICAL LUXURY</span><span>PURE BOTANICALS</span><span>DERMATOLOGIST TESTED</span><span>VISIBLE TRANSFORMATION</span><span>CLINICAL LUXURY</span><span>PURE BOTANICALS</span><span>DERMATOLOGIST TESTED</span><span>VISIBLE TRANSFORMATION</span></div></div></section>
+
+  <section class="products">
+    <div class="container">
+      <div class="section-header center reveal"><div class="eyebrow">Bestsellers</div><h2 class="section-title">Our Signature <em>Collection</em></h2><p class="section-subtitle">Loved by thousands, these meticulously formulated hero products deliver visible, lasting results—backed by clinical science and crafted with profound care.</p></div>
+      <div class="product-grid popularGrid"></div>
+    </div>
+  </section>
+
+  <section class="before-after">
+    <div class="container ba-inner">
+      <div class="ba-content reveal">
+        <div class="eyebrow">Real Results</div><h2 class="section-title">Visible transformation<br>in <em>4 weeks</em></h2>
+        <p style="color: var(--text-soft); margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8;">Our signature Renewal Serum, formulated with a precise blend of retinol and bakuchiol, visibly diminishes fine lines, evens skin tone, and restores natural radiance. Discover the Pharma Skincarees difference.</p>
+        <button class="btn btn-primary" data-page="collection">Shop The Serum</button>
+      </div>
+      <div class="ba-slider reveal reveal-delay-2" id="baSlider"><img src="https://i.pinimg.com/1200x/d1/d0/8b/d1d08bb9511386dc7c6cf907d3e6dd81.jpg" alt="Premium skincare product results" width="1000" height="750" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <div class="container">
+      <div class="section-header center reveal"><div class="eyebrow">Testimonials</div><h2 class="section-title">Voices of <em>Transformation</em></h2><p class="section-subtitle">Authentic stories from our community. Real people, real results—transformations you can see and feel.</p></div>
+    </div>
+    <div class="reviews-slider reveal"><div class="reviews-track reviewsTrack"></div></div>
+  </section>
+
+  <section class="newsletter">
+    <div class="container"><div class="newsletter-inner reveal"><h2>Join The <em>Pharma</em> Circle</h2><p style="color: var(--text-soft); max-width: 600px; margin: 0 auto 3rem; position: relative; z-index: 1; font-size: 1.1rem; line-height: 1.8;">Subscribe for early access to new formulations, exclusive insider offers, and expert skincare rituals. Enjoy 15% off your first order.</p><form id="newsletterForm" style="display: flex; gap: 1rem; max-width: 550px; margin: 0 auto; position: relative; z-index: 1;"><input type="email" class="form-input" placeholder="Enter your email address" required style="background: var(--bg-light); border: 1px solid var(--gold); flex: 1; border-radius: 2px;"><button type="submit" class="btn btn-gold">Subscribe <i class="fas fa-arrow-right"></i></button></form></div></div>
+  </section>
+</div>
+
+<!-- 2. SHOP PAGE -->
+<div class="page-view" id="view-shop">
+  <section class="products" style="padding-top: 10rem;">
+    <div class="container">
+      <div class="section-header center reveal"><div class="eyebrow">Bestsellers</div><h2 class="section-title">Our Signature <em>Collection</em></h2><p class="section-subtitle">Loved by thousands, these meticulously formulated hero products deliver visible, lasting results—backed by clinical science and crafted with profound care.</p></div>
+      <div class="product-grid popularGrid"></div>
+    </div>
+  </section>
+
+  <!-- Shop Location Section Added Here -->
+  <section class="location-section">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="eyebrow">Find Us</div>
+        <h2 class="section-title">Shop <em>Location</em></h2>
+        <p class="section-subtitle">Visit our physical store to experience the luxury of Pharma Vision firsthand.</p>
+      </div>
+      <div class="location-cards reveal">
+        <div class="location-card">
+          <i class="fas fa-map-marker-alt"></i>
+          <div><h4>Address</h4><p>Korangi Industrial Area, Karachi</p></div>
+        </div>
+        <div class="location-card">
+          <i class="fas fa-phone"></i>
+          <div><h4>Call Us</h4><p>0323 2478661</p></div>
+        </div>
+        <div class="location-card">
+          <i class="fas fa-envelope"></i>
+          <div><h4>Email</h4><p>pharma.vision23@gmail.com</p></div>
+        </div>
+      </div>
+      <div class="map-container reveal">
+        <iframe src="https://www.google.com/maps?q=Korangi+Industrial+Area+Karachi&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
-<section class="faq">
-  <div class="container">
-    <div class="section-header center reveal"><div class="eyebrow">Questions & Answers</div><h2 class="section-title">Frequently Asked <em>Questions</em></h2><p class="section-subtitle">Everything you need to know about our products, your routine, and what makes Pharma Skincarees a cut above the rest.</p></div>
-    <div class="faq-list" id="faqList"></div>
-  </div>
-</section>
+<!-- 3. COLLECTION PAGE -->
+<div class="page-view" id="view-collection">
+  <section class="products" style="padding-top: 10rem;">
+    <div class="container">
+      <div class="section-header center reveal"><div class="eyebrow">The Range</div><h2 class="section-title">Explore <em>Everything</em></h2><p class="section-subtitle">A complete ritual of cleansers, serums, treatments, and moisturizers. Each formula is thoughtfully designed to elevate your daily skincare practice into a moment of profound self-care.</p></div>
+      <div class="product-grid productsGrid"></div>
+    </div>
+  </section>
 
-<section class="newsletter">
-  <div class="container"><div class="newsletter-inner reveal"><h2>Join The <em>Pharma</em> Circle</h2><p style="color: var(--text-soft); max-width: 600px; margin: 0 auto 3rem; position: relative; z-index: 1; font-size: 1.1rem; line-height: 1.8;">Subscribe for early access to new formulations, exclusive insider offers, and expert skincare rituals. Enjoy 15% off your first order.</p><form id="newsletterForm" style="display: flex; gap: 1rem; max-width: 550px; margin: 0 auto; position: relative; z-index: 1;"><input type="email" class="form-input" placeholder="Enter your email address" required style="background: var(--bg-light); border: 1px solid var(--gold); flex: 1; border-radius: 2px;"><button type="submit" class="btn btn-gold">Subscribe <i class="fas fa-arrow-right"></i></button></form></div></div>
-</section>
+  <section class="instagram">
+    <div class="container"><div class="section-header center reveal"><div class="eyebrow">Follow Us</div><h2 class="section-title">@pharma.<em>vision</em></h2><p class="section-subtitle">Tag us in your daily rituals for a chance to be featured. Daily skincare inspiration awaits.</p></div><div class="insta-grid instaGrid"></div></div>
+  </section>
+</div>
 
-<section class="instagram">
-  <div class="container"><div class="section-header center reveal"><div class="eyebrow">Follow Us</div><h2 class="section-title">@pharma.<em>vision</em></h2><p class="section-subtitle">Tag us in your daily rituals for a chance to be featured. Daily skincare inspiration awaits.</p></div><div class="insta-grid" id="instaGrid"></div></div>
-</section>
+<!-- 4. REVIEWS PAGE -->
+<div class="page-view" id="view-reviews">
+  <section class="reviews" style="padding-top: 10rem;">
+    <div class="container">
+      <div class="section-header center reveal"><div class="eyebrow">Testimonials</div><h2 class="section-title">Voices of <em>Transformation</em></h2><p class="section-subtitle">Authentic stories from our community. Real people, real results—transformations you can see and feel.</p></div>
+    </div>
+    <div class="reviews-slider reveal"><div class="reviews-track reviewsTrack"></div></div>
+  </section>
+
+  <section class="rating-system">
+    <div class="container">
+      <div class="section-header center reveal"><div class="eyebrow">Customer Satisfaction</div><h2 class="section-title">Rated by <em>Thousands</em></h2></div>
+      <div class="rating-inner">
+        <div class="rating-display reveal">
+          <div class="rating-big">5<span>/5</span></div>
+          <div style="color: var(--gold); font-size: 1.8rem; letter-spacing: 0.15em; margin: 1rem 0;">★★★★★</div>
+          <div style="color: var(--text-soft); font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;">Based on <span id="totalReviews">12,847</span> reviews</div>
+          <div id="ratingBreakdown" style="margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem; max-width: 450px; margin-left: auto; margin-right: auto;">
+            <div class="rating-bar" data-stars="5" style="display: grid; grid-template-columns: 30px 1fr 50px; align-items: center; gap: 1rem;"><span style="font-size: 0.9rem; color: var(--text-soft);">5★</span><div style="height: 8px; background: var(--bg-light); border-radius: 100px; overflow: hidden;"><div class="fill" style="height: 100%; background: var(--gold); border-radius: 100px; width: 0; transition: width 1.5s var(--ease);"></div></div><span class="count" style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">11,308</span></div>
+            <div class="rating-bar" data-stars="4" style="display: grid; grid-template-columns: 30px 1fr 50px; align-items: center; gap: 1rem;"><span style="font-size: 0.9rem; color: var(--text-soft);">4★</span><div style="height: 8px; background: var(--bg-light); border-radius: 100px; overflow: hidden;"><div class="fill" style="height: 100%; background: var(--gold); border-radius: 100px; width: 0; transition: width 1.5s var(--ease);"></div></div><span class="count" style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">1,027</span></div>
+            <div class="rating-bar" data-stars="3" style="display: grid; grid-template-columns: 30px 1fr 50px; align-items: center; gap: 1rem;"><span style="font-size: 0.9rem; color: var(--text-soft);">3★</span><div style="height: 8px; background: var(--bg-light); border-radius: 100px; overflow: hidden;"><div class="fill" style="height: 100%; background: var(--gold); border-radius: 100px; width: 0; transition: width 1.5s var(--ease);"></div></div><span class="count" style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">385</span></div>
+            <div class="rating-bar" data-stars="2" style="display: grid; grid-template-columns: 30px 1fr 50px; align-items: center; gap: 1rem;"><span style="font-size: 0.9rem; color: var(--text-soft);">2★</span><div style="height: 8px; background: var(--bg-light); border-radius: 100px; overflow: hidden;"><div class="fill" style="height: 100%; background: var(--gold); border-radius: 100px; width: 0; transition: width 1.5s var(--ease);"></div></div><span class="count" style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">128</span></div>
+          </div>
+        </div>
+        <div class="rating-form reveal reveal-delay-2">
+          <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">Share Your Journey</h3>
+          <p style="color: var(--text-soft); margin-bottom: 2.5rem;">Your insights help our community discover their perfect skincare match.</p>
+          <form id="ratingForm">
+            <div class="form-group"><label>Your Rating</label><div id="interactiveStars" style="display: flex; gap: 0.5rem; font-size: 2rem;"><i class="fas fa-star" data-rating="1" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i><i class="fas fa-star" data-rating="2" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i><i class="fas fa-star" data-rating="3" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i><i class="fas fa-star" data-rating="4" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i><i class="fas fa-star" data-rating="5" style="color: #ddd; cursor: pointer; transition: all 0.2s;"></i></div></div>
+            <div class="form-group"><label for="ratingName">Name</label><input type="text" class="form-input" id="ratingName" placeholder="Your name" required></div>
+            <div class="form-group"><label for="ratingEmail">Email</label><input type="email" class="form-input" id="ratingEmail" placeholder="you@example.com" required></div>
+            <div class="form-group"><label for="ratingMessage">Review</label><textarea class="form-input" id="ratingMessage" placeholder="Share your experience..." rows="4" required></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Review</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand"><a href="index.html" class="logo"><img src="https://z-cdn-media.chatglm.cn/files/2d56caae-ee05-4f9a-9d6e-7966b5467397.png?auth_key=1884546801-3c666b58c2794526b3c4adfced31840a-0-fc075a88fa3442e2f99bd9a45872494f" alt="Pharma Vision" class="logo-img"></a><p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem; max-width: 350px;">Premium skincare where pharmaceutical precision meets botanical purity. Designed for healthy, luminous skin—naturally.</p><div class="footer-social"><a href="https://www.instagram.com/pharma.visionpakistan" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.facebook.com/share/1G56ZMTkNX/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a><a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a></div></div>
-      <div><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#products">Collection</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
-      <div><h4>Customer Care</h4><ul><li><a href="#">Shipping & Returns</a></li><li><a href="#">Track Your Order</a></li><li><a href="#faq">FAQs</a></li><li><a href="#">Skin Quiz</a></li><li><a href="#">Contact Us</a></li></ul></div>
+      <div class="footer-brand"><div class="logo" data-page="home"><img src="https://z-cdn-media.chatglm.cn/files/2d56caae-ee05-4f9a-9d6e-7966b5467397.png?auth_key=1884546801-3c666b58c2794526b3c4adfced31840a-0-fc075a88fa3442e2f99bd9a45872494f" alt="Pharma Vision" class="logo-img"></div><p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem; max-width: 350px;">Premium skincare where pharmaceutical precision meets botanical purity. Designed for healthy, luminous skin—naturally.</p><div class="footer-social"><a href="https://www.instagram.com/pharma.visionpakistan" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.facebook.com/share/1G56ZMTkNX/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a><a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a></div></div>
+      <div><h4>Quick Links</h4><ul><li><a data-page="home">Home</a></li><li><a data-page="shop">Shop</a></li><li><a data-page="collection">Collection</a></li><li><a data-page="reviews">Reviews</a></li></ul></div>
+      <div><h4>Customer Care</h4><ul><li><a href="#">Shipping & Returns</a></li><li><a href="#">Track Your Order</a></li><li><a href="#">Skin Quiz</a></li><li><a href="#">Contact Us</a></li></ul></div>
       <div><h4>Get in Touch</h4><ul><li style="display: flex; align-items: flex-start; gap: 1rem;"><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-top: 0.25rem;"></i><span>Korangi Industrial Area</span></li><li style="display: flex; align-items: flex-start; gap: 1rem;"><i class="fas fa-envelope" style="color: var(--gold); margin-top: 0.25rem;"></i><span>pharma.vision23@gmail.com</span></li><li style="display: flex; align-items: flex-start; gap: 1rem;"><i class="fas fa-phone" style="color: var(--gold); margin-top: 0.25rem;"></i><span>0323 2478661</span></li></ul></div>
     </div>
     <div class="footer-bottom">
       <div><p>© 2026 Pharma Vision. All rights reserved.</p><div class="footer-bottom-links" style="margin-top: 0.5rem;"><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a><a href="#">Cookie Settings</a></div></div>
-      <div class="footer-payments"><i class="fab fa-cc-visa" aria-label="Visa"></i><i class="fab fa-cc-mastercard" aria-label="Mastercard"></i><i class="fab fa-cc-paypal" aria-label="PayPal"></i><i class="fab fa-cc-apple-pay" aria-label="Apple Pay"></i><i class="fab fa-cc-amazon-pay" aria-label="Amazon Pay"></i></div>
     </div>
   </div>
 </footer>
 
-<!-- PRODUCT DETAIL PAGE -->
 <div class="product-page" id="productPage">
   <button class="pp-close" id="ppClose">&times;</button>
   <div class="pp-inner">
@@ -501,7 +483,6 @@ select.form-input {
   </div>
 </div>
 
-<!-- CHECKOUT FORM MODAL HTML -->
 <div class="checkout-overlay" id="checkoutOverlay">
   <div class="checkout-card">
     <button class="close-modal" id="closeModal">&times;</button>
@@ -510,43 +491,11 @@ select.form-input {
     <form id="checkoutForm">
       <input type="hidden" name="_subject" value="New Order Details!">
       <input type="hidden" name="Product" id="modalProductName">
-      
-      <div class="form-group">
-        <label>Name <span style="color: red;">*</span></label>
-        <input type="text" name="Name" class="form-input" placeholder="Your Full Name" required>
-      </div>
-      
-      <div class="form-group">
-        <label>Email Address <span style="color: red;">*</span></label>
-        <input type="email" name="Email" class="form-input" placeholder="pharma.vision23@gmail.com" required>
-      </div>
-      
-      <div class="form-group">
-        <label>Phone Number <span style="color: red;">*</span></label>
-        <input type="tel" name="Phone" class="form-input" placeholder="0323 2478661" required>
-      </div>
-
-      <div class="form-group">
-        <label>Country <span style="color: red;">*</span></label>
-        <select name="Country" class="form-input" required>
-          <option value="" disabled selected>Select your country</option>
-          <option value="Pakistan">Pakistan</option>
-          <option value="United States">United States</option>
-          <option value="United Kingdom">United Kingdom</option>
-          <option value="Canada">Canada</option>
-          <option value="Australia">Australia</option>
-          <option value="United Arab Emirates">United Arab Emirates</option>
-          <option value="Saudi Arabia">Saudi Arabia</option>
-          <option value="India">India</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label>Detailed Address <span style="color: red;">*</span></label>
-        <textarea name="Address" class="form-input" placeholder="House #, Street, Area, City, Postal Code" rows="3" required></textarea>
-      </div>
-      
+      <div class="form-group"><label>Name <span style="color: red;">*</span></label><input type="text" name="Name" class="form-input" placeholder="Your Full Name" required></div>
+      <div class="form-group"><label>Email Address <span style="color: red;">*</span></label><input type="email" name="Email" class="form-input" placeholder="pharma.vision23@gmail.com" required></div>
+      <div class="form-group"><label>Phone Number <span style="color: red;">*</span></label><input type="tel" name="Phone" class="form-input" placeholder="0323 2478661" required></div>
+      <div class="form-group"><label>Country <span style="color: red;">*</span></label><select name="Country" class="form-input" required><option value="" disabled selected>Select your country</option><option value="Pakistan">Pakistan</option><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="United Arab Emirates">United Arab Emirates</option><option value="Saudi Arabia">Saudi Arabia</option><option value="India">India</option><option value="Other">Other</option></select></div>
+      <div class="form-group"><label>Detailed Address <span style="color: red;">*</span></label><textarea name="Address" class="form-input" placeholder="House #, Street, Area, City, Postal Code" rows="3" required></textarea></div>
       <button type="submit" class="btn btn-primary">Send & Proceed</button>
     </form>
   </div>
@@ -609,35 +558,21 @@ const allProducts = [
   { id: 30, name: 'SoftfiX Moisturizing Soap', category: 'Moisturizer', price: 280, rating: 5, badge: 'Sale', img: 12 }
 ];
 
-// Combine all products for lookup
 const allProductData = [...popularProducts, ...allProducts];
 
 const reviews = [
-  { name: 'Ayesha Khan', location: 'Lahore, PK', rating: 5, text: 'Absolutely transformative. My skin has never looked more radiant. The Retinol Serum is now a permanent part of my evening ritual.', date: '2 weeks ago', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Fatima Ali', location: 'Karachi, PK', rating: 5, text: 'Three weeks in and the difference is remarkable. Fine lines around my eyes have softened, and my complexion glows.', date: '1 month ago', img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Bilal Ahmed', location: 'Islamabad, PK', rating: 5, text: 'As a man new to skincare, the Gentle Gel Cleanser and Peptide Cream have been a perfect introduction. Simple, effective, luxurious.', date: '3 weeks ago', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Zainab Malik', location: 'Faisalabad, PK', rating: 5, text: 'The Vitamin C oil is liquid gold. I have noticed my dark spots fading and my skin looks brighter every morning.', date: '2 months ago', img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Usman Tariq', location: 'Rawalpindi, PK', rating: 5, text: 'Premium quality that justifies every penny. The textures are sublime and the results speak for themselves.', date: '1 month ago', img: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Sana Hashmi', location: 'Multan, PK', rating: 5, text: 'I have tried countless brands and Pharma Skincarees stands apart. The Bakuchiol Night Cream has become my evening indulgence.', date: '5 weeks ago', img: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Hira Nadeem', location: 'Peshawar, PK', rating: 5, text: 'Fast delivery, beautiful packaging, exceptional products. The Hyaluronic Essence makes my skin feel plump all day.', date: '3 weeks ago', img: 'https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Hamza Raza', location: 'Quetta, PK', rating: 4, text: 'Really impressed with the ingredient quality. The retinol complex is gentle yet effective — no irritation at all.', date: '2 weeks ago', img: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Areeba Shah', location: 'Sialkot, PK', rating: 5, text: 'The Green Tea Eye Contour erased my dark circles within a month. I am beyond thrilled with the results.', date: '1 month ago', img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Omar Sheikh', location: 'Gujranwala, PK', rating: 5, text: 'Sustainable, ethical, effective. Everything I want in a skincare brand. The clay mask is my Sunday ritual.', date: '6 weeks ago', img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Iqra Javed', location: 'Hyderabad, PK', rating: 5, text: 'The SPF 50 is the only sunscreen I have actually enjoyed wearing. Lightweight, no white cast, beautiful finish.', date: '4 weeks ago', img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&q=80' }, 
-  { name: 'Mehwish Iqbal', location: 'Bahawalpur, PK', rating: 5, text: 'Pharma Skincarees has redefined my expectations of skincare. Every product feels considered, intentional, and genuinely effective.', date: '2 weeks ago', img: 'https://images.unsplash.com/photo-1542596594-649edbc13630?auto=format&fit=crop&w=120&q=80' }
-];
-
-const faqs = [
-  { q: 'Are your products suitable for sensitive skin?', a: 'Yes, all our formulas are dermatologist-tested and formulated specifically to be gentle on sensitive skin. We avoid common irritants like synthetic fragrances, parabens, and harsh sulfates. We always recommend patch testing new products.' }, 
-  { q: 'How long until I see results?', a: 'Most clients notice improved hydration and radiance within 1–2 weeks. For concerns like fine lines, dark spots, and texture, visible results typically appear after 4–6 weeks of consistent use. Skincare is a ritual, not a race.' }, 
-  { q: 'Are your products cruelty-free and vegan?', a: 'Absolutely. Pharma Skincarees is proudly certified cruelty-free by Leaping Bunny and PETA. The vast majority of our products are vegan—any exceptions are clearly noted on product pages. We never test on animals.' }, 
-  { q: 'What is your return policy?', a: 'We offer a 60-day satisfaction guarantee on all products. If you are not completely satisfied, return your items (even if partially used) for a full refund. We want you to love your skincare, risk-free.' }, 
-  { q: 'How should I store my skincare products?', a: 'Store products in a cool, dry place away from direct sunlight. Our Vitamin C and Retinol products come in opaque or amber packaging to preserve potency. Avoid storing skincare in humid bathrooms when possible.' }, 
-  { q: 'Can I use multiple active ingredients together?', a: 'Yes, but with intention. We recommend using Vitamin C in the morning and Retinol at night. Avoid combining exfoliating acids with retinol in the same routine. Our skincare concierge team can design a personalized regimen for you.' }, 
-  { q: 'Do you ship internationally?', a: 'Yes, we ship to over 60 countries worldwide. International orders typically arrive within 5–10 business days. Shipping is complimentary on orders above $80. Customs duties may apply depending on your location.' }, 
-  { q: 'Are your ingredients sustainably sourced?', a: 'Sustainability is core to our mission. We partner with certified organic farms, use recyclable glass packaging, and offset the carbon footprint of every shipment. Our ingredient traceability program lets you see exactly where each component originates.' }, 
-  { q: 'How do I find the right products for my skin type?', a: 'Take our Skin Quiz on the Shop page, or book a complimentary consultation with our skincare concierge. We will analyze your skin type, concerns, and goals to curate a personalized routine just for you.' }, 
-  { q: 'What makes Pharma Skincarees different from other brands?', a: 'Three things: ingredient integrity (we use clinically effective concentrations of premium actives), formulation artistry (each product is crafted for sensorial pleasure as well as efficacy), and genuine sustainability—not as marketing, but as practice.' }
+  { name: 'Ayesha Khan', location: 'Lahore, PK', rating: 5, text: 'Absolutely transformative. My skin has never looked more radiant. The Retinol Serum is now a permanent part of my evening ritual.', date: '2 weeks ago' }, 
+  { name: 'Fatima Ali', location: 'Karachi, PK', rating: 5, text: 'Three weeks in and the difference is remarkable. Fine lines around my eyes have softened, and my complexion glows.', date: '1 month ago' }, 
+  { name: 'Bilal Ahmed', location: 'Islamabad, PK', rating: 5, text: 'As a man new to skincare, the Gentle Gel Cleanser and Peptide Cream have been a perfect introduction. Simple, effective, luxurious.', date: '3 weeks ago' }, 
+  { name: 'Zainab Malik', location: 'Faisalabad, PK', rating: 5, text: 'The Vitamin C oil is liquid gold. I have noticed my dark spots fading and my skin looks brighter every morning.', date: '2 months ago' }, 
+  { name: 'Usman Tariq', location: 'Rawalpindi, PK', rating: 5, text: 'Premium quality that justifies every penny. The textures are sublime and the results speak for themselves.', date: '1 month ago' }, 
+  { name: 'Sana Hashmi', location: 'Multan, PK', rating: 5, text: 'I have tried countless brands and Pharma Skincarees stands apart. The Bakuchiol Night Cream has become my evening indulgence.', date: '5 weeks ago' }, 
+  { name: 'Hira Nadeem', location: 'Peshawar, PK', rating: 5, text: 'Fast delivery, beautiful packaging, exceptional products. The Hyaluronic Essence makes my skin feel plump all day.', date: '3 weeks ago' }, 
+  { name: 'Hamza Raza', location: 'Quetta, PK', rating: 4, text: 'Really impressed with the ingredient quality. The retinol complex is gentle yet effective — no irritation at all.', date: '2 weeks ago' }, 
+  { name: 'Areeba Shah', location: 'Sialkot, PK', rating: 5, text: 'The Green Tea Eye Contour erased my dark circles within a month. I am beyond thrilled with the results.', date: '1 month ago' }, 
+  { name: 'Omar Sheikh', location: 'Gujranwala, PK', rating: 5, text: 'Sustainable, ethical, effective. Everything I want in a skincare brand. The clay mask is my Sunday ritual.', date: '6 weeks ago' }, 
+  { name: 'Iqra Javed', location: 'Hyderabad, PK', rating: 5, text: 'The SPF 50 is the only sunscreen I have actually enjoyed wearing. Lightweight, no white cast, beautiful finish.', date: '4 weeks ago' }, 
+  { name: 'Mehwish Iqbal', location: 'Bahawalpur, PK', rating: 5, text: 'Pharma Skincarees has redefined my expectations of skincare. Every product feels considered, intentional, and genuinely effective.', date: '2 weeks ago' }
 ];
 
 window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loader').classList.add('hidden'); setTimeout(() => { document.getElementById('welcomeOverlay').classList.add('active'); }, 400); }, 800); });
@@ -664,14 +599,12 @@ const menuOverlay = document.getElementById('menuOverlay');
 function toggleMenu() { hamburger.classList.toggle('active'); mobileMenu.classList.toggle('active'); menuOverlay.classList.toggle('active'); document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : ''; }
 hamburger.addEventListener('click', toggleMenu);
 menuOverlay.addEventListener('click', toggleMenu);
-mobileMenu.querySelectorAll('a').forEach(link => { link.addEventListener('click', toggleMenu); });
 
 function renderStars(rating) { return '★★★★★'.slice(0, rating) + '☆☆☆☆☆'.slice(0, 5 - rating); }
 function createProductCard(product, showWishlist = true) {
   const badgeClass = product.badge ? (product.badge.toLowerCase() === 'sale' ? 'sale' : product.badge.toLowerCase() === 'new' ? 'new' : '') : '';
   const oldPrice = product.oldPrice ? `<span class="old">Rs. ${product.oldPrice}</span>` : '';
   const imgSrc = productImages[product.img];
-  
   return `<article class="product-card">
     <div class="product-image view-product-trigger" data-id="${product.id}">
       <img src="${imgSrc}" alt="${product.name}" loading="lazy" decoding="async" width="400" height="400">
@@ -688,8 +621,12 @@ function createProductCard(product, showWishlist = true) {
   </article>`;
 }
 
-document.getElementById('popularGrid').innerHTML = popularProducts.map((p, i) => `<div class="reveal${i % 4 === 1 ? ' reveal-delay-1' : i % 4 === 2 ? ' reveal-delay-2' : i % 4 === 3 ? ' reveal-delay-3' : ''}">${createProductCard(p)}</div>`).join('');
-document.getElementById('productsGrid').innerHTML = allProducts.map((p, i) => `<div class="reveal${i % 4 === 1 ? ' reveal-delay-1' : i % 4 === 2 ? ' reveal-delay-2' : i % 4 === 3 ? ' reveal-delay-3' : ''}">${createProductCard(p)}</div>`).join('');
+document.querySelectorAll('.popularGrid').forEach(el => {
+    el.innerHTML = popularProducts.map((p, i) => `<div class="reveal${i % 4 === 1 ? ' reveal-delay-1' : i % 4 === 2 ? ' reveal-delay-2' : i % 4 === 3 ? ' reveal-delay-3' : ''}">${createProductCard(p)}</div>`).join('');
+});
+document.querySelectorAll('.productsGrid').forEach(el => {
+    el.innerHTML = allProducts.map((p, i) => `<div class="reveal${i % 4 === 1 ? ' reveal-delay-1' : i % 4 === 2 ? ' reveal-delay-2' : i % 4 === 3 ? ' reveal-delay-3' : ''}">${createProductCard(p)}</div>`).join('');
+});
 
 let cartCount = 0;
 const cartCountEl = document.getElementById('cartCount');
@@ -699,7 +636,6 @@ const checkoutForm = document.getElementById('checkoutForm');
 const closeModalBtn = document.getElementById('closeModal');
 const modalProductNameInput = document.getElementById('modalProductName');
 
-// Product Page Elements
 const productPage = document.getElementById('productPage');
 const ppCloseBtn = document.getElementById('ppClose');
 const ppAddToCartBtn = document.getElementById('ppAddToCart');
@@ -707,16 +643,13 @@ const ppAddToCartBtn = document.getElementById('ppAddToCart');
 function openProductPage(productId) {
   const product = allProductData.find(p => p.id == productId);
   if (!product) return;
-  
   document.getElementById('ppImg').src = productImages[product.img];
   document.getElementById('ppImg').alt = product.name;
   document.getElementById('ppCategory').textContent = product.category;
   document.getElementById('ppName').textContent = product.name;
   document.getElementById('ppStars').textContent = renderStars(product.rating) + ' (' + (Math.floor(Math.random() * 200) + 50) + ' reviews)';
   document.getElementById('ppPrice').textContent = 'Rs. ' + product.price;
-  
   ppAddToCartBtn.dataset.name = product.name;
-  
   productPage.classList.add('active');
   document.body.style.overflow = 'hidden';
   window.scrollTo(0, 0);
@@ -728,7 +661,6 @@ ppCloseBtn.addEventListener('click', () => {
 });
 
 document.addEventListener('click', (e) => {
-  // Handle Wishlist FIRST so it doesn't trigger product view
   if (e.target.closest('.wishlist-btn')) {
     e.preventDefault();
     e.stopPropagation();
@@ -739,25 +671,19 @@ document.addEventListener('click', (e) => {
     else { icon.classList.replace('fas', 'far'); }
     return;
   }
-  
-  // Handle Product Page Trigger (Image, Info, Grid Add to Cart)
   if (e.target.closest('.view-product-trigger')) {
     e.preventDefault();
     const trigger = e.target.closest('.view-product-trigger');
     openProductPage(trigger.dataset.id);
     return;
   }
-  
-  // Handle ACTUAL Add to Cart on the Product Page
   if (e.target.closest('#ppAddToCart')) {
     e.preventDefault();
     const productName = ppAddToCartBtn.dataset.name || 'this product';
-    
     cartCount++; 
     cartCountEl.textContent = cartCount; 
     cartCountEl.style.transform = 'scale(1.3)';
     setTimeout(() => cartCountEl.style.transform = 'scale(1)', 300);
-    
     modalProductNameInput.value = productName;
     checkoutOverlay.classList.add('active');
     document.body.style.overflow = 'hidden'; 
@@ -782,12 +708,10 @@ checkoutForm.addEventListener('submit', (e) => {
   const originalText = submitBtn.textContent;
   submitBtn.textContent = 'Sending...';
   submitBtn.disabled = true;
-
   const formData = new FormData(checkoutForm);
   const objectData = Object.fromEntries(formData);
   objectData._template = "table";
   objectData._captcha = "false";
-
   fetch('https://formsubmit.co/ajax/pharma.vision23@gmail.com', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -823,9 +747,9 @@ function showToast(message) {
   }, 3500); 
 }
 
-document.getElementById('reviewsTrack').innerHTML = (reviews.map(r => `<div class="review-card">
+const reviewsHTML = (reviews.map(r => `<div class="review-card">
   <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
-    <div style="width: 60px; height: 60px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 4px 10px rgba(189, 155, 96, 0.2);"><img src="${r.img}" alt="${r.name}" loading="lazy" decoding="async" width="60" height="60" style="width: 100%; height: 100%; object-fit: cover;"></div>
+    <div style="width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: var(--gold-dark); background: var(--bg-light); box-shadow: 0 4px 10px rgba(189, 155, 96, 0.2); flex-shrink: 0;">${r.name.charAt(0)}</div>
     <div><h4 style="font-family: 'Jost', sans-serif; font-size: 1.1rem; font-weight: 500;">${r.name}</h4><div style="font-size: 0.85rem; color: var(--text-muted);">${r.location}</div></div>
     <div style="margin-left: auto;"><span class="stars" style="color: var(--gold); font-size: 0.9rem;">${renderStars(r.rating)}</span></div>
   </div>
@@ -833,7 +757,65 @@ document.getElementById('reviewsTrack').innerHTML = (reviews.map(r => `<div clas
   <div style="font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase;">${r.date}</div>
 </div>`).join('')).repeat(2);
 
-function animateRatingBars() { document.querySelectorAll('.rating-bar .fill, #ratingBreakdown .fill').forEach(bar => { const width = bar.dataset.width; setTimeout(() => bar.style.width = width + '%', 100); }); }
+document.querySelectorAll('.reviewsTrack').forEach(el => { el.innerHTML = reviewsHTML; });
+
+// --- DYNAMIC RATING SYSTEM LOGIC ---
+let reviewData = {
+    total: 12847,
+    stars: { '5': 11308, '4': 1027, '3': 385, '2': 128 },
+    lastUpdated: Date.now()
+};
+
+function initReviewSystem() {
+    const ONE_DAY = 24 * 60 * 60 * 1000;
+    const now = Date.now();
+
+    const saved = localStorage.getItem('pharmaReviewData');
+    if (saved) {
+        reviewData = JSON.parse(saved);
+    }
+
+    if (now - reviewData.lastUpdated >= ONE_DAY) {
+        const inc5 = Math.floor(Math.random() * 15) + 5;
+        const inc4 = Math.floor(Math.random() * 5) + 1;
+        const inc3 = Math.floor(Math.random() * 3);
+        const inc2 = Math.floor(Math.random() * 2);
+        
+        reviewData.stars['5'] += inc5;
+        reviewData.stars['4'] += inc4;
+        reviewData.stars['3'] += inc3;
+        reviewData.stars['2'] += inc2;
+        reviewData.total = reviewData.stars['5'] + reviewData.stars['4'] + reviewData.stars['3'] + reviewData.stars['2'];
+        reviewData.lastUpdated = now;
+        
+        localStorage.setItem('pharmaReviewData', JSON.stringify(reviewData));
+    }
+
+    const totalEl = document.getElementById('totalReviews');
+    if (totalEl) totalEl.textContent = reviewData.total.toLocaleString();
+
+    document.querySelectorAll('.rating-bar').forEach(bar => {
+        const starVal = bar.dataset.stars;
+        const count = reviewData.stars[starVal];
+        const countEl = bar.querySelector('.count');
+        if (countEl) countEl.textContent = count.toLocaleString();
+    });
+}
+
+function animateRatingBars() {
+    document.querySelectorAll('.rating-bar').forEach(bar => {
+        const starVal = bar.dataset.stars;
+        const count = reviewData.stars[starVal];
+        const fillEl = bar.querySelector('.fill');
+        if (fillEl) {
+            const width = (count / reviewData.total) * 100;
+            fillEl.style.width = width + '%';
+        }
+    });
+}
+
+// Initialize on load
+initReviewSystem();
 
 let selectedRating = 0;
 const interactiveStars = document.getElementById('interactiveStars');
@@ -844,30 +826,61 @@ interactiveStars.querySelectorAll('i').forEach(star => {
 interactiveStars.addEventListener('mouseleave', updateStars);
 function updateStars() { interactiveStars.querySelectorAll('i').forEach((s, i) => { s.style.color = i < selectedRating ? 'var(--gold)' : '#ddd'; }); }
 
-document.getElementById('faqList').innerHTML = faqs.map((f, i) => `<div class="faq-item${i === 0 ? ' active' : ''}">
-  <button class="faq-question"><span>${f.q}</span><span class="faq-icon"><i class="fas fa-plus"></i></span></button>
-  <div class="faq-answer" style="max-height: ${i === 0 ? '300px' : '0'}; overflow: hidden; transition: max-height 0.5s var(--ease);"><div style="padding: 0 2.5rem 2rem; color: var(--text-soft); line-height: 1.8; font-size: 1.05rem;">${f.a}</div></div>
-</div>`).join('');
-document.getElementById('faqList').addEventListener('click', (e) => {
-  const question = e.target.closest('.faq-question'); if (!question) return;
-  const item = question.parentElement; const answer = item.querySelector('.faq-answer');
-  const isActive = item.classList.contains('active');
-  document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('active'); i.querySelector('.faq-answer').style.maxHeight = '0'; });
-  if (!isActive) { item.classList.add('active'); answer.style.maxHeight = answer.scrollHeight + 'px'; }
-});
+const instaHTML = productImages.map((src, i) => `<div class="insta-item reveal${i % 6 === 1 ? ' reveal-delay-1' : i % 6 === 2 ? ' reveal-delay-2' : i % 6 === 3 ? ' reveal-delay-3' : ''}"><img src="${src}" alt="Instagram post ${i + 1}" loading="lazy" decoding="async" width="220" height="220"><div style="position: absolute; inset: 0; background: rgba(20, 24, 21, 0.4); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.8rem; opacity: 0; transition: opacity 0.4s;"><i class="fab fa-instagram"></i></div></div>`).join('');
 
-document.getElementById('instaGrid').innerHTML = productImages.map((src, i) => `<div class="insta-item reveal${i % 6 === 1 ? ' reveal-delay-1' : i % 6 === 2 ? ' reveal-delay-2' : i % 6 === 3 ? ' reveal-delay-3' : ''}"><img src="${src}" alt="Instagram post ${i + 1}" loading="lazy" decoding="async" width="220" height="220"><div style="position: absolute; inset: 0; background: rgba(20, 24, 21, 0.4); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.8rem; opacity: 0; transition: opacity 0.4s;"><i class="fab fa-instagram"></i></div></div>`).join('');
-document.querySelectorAll('.insta-item').forEach(item => { const overlay = item.querySelector('div'); item.addEventListener('mouseenter', () => overlay.style.opacity = '1'); item.addEventListener('mouseleave', () => overlay.style.opacity = '0'); });
+document.querySelectorAll('.instaGrid').forEach(el => {
+    el.innerHTML = instaHTML;
+    el.querySelectorAll('.insta-item').forEach(item => { 
+        const overlay = item.querySelector('div'); 
+        item.addEventListener('mouseenter', () => overlay.style.opacity = '1'); 
+        item.addEventListener('mouseleave', () => overlay.style.opacity = '0'); 
+    });
+});
 
 document.getElementById('ratingForm').addEventListener('submit', (e) => { e.preventDefault(); if (selectedRating === 0) { showToast('Please select a rating'); return; } showToast('Thank you for your review!'); e.target.reset(); selectedRating = 0; updateStars(); });
 document.getElementById('newsletterForm').addEventListener('submit', (e) => { e.preventDefault(); showToast('Welcome to Pharma Vision! Check your inbox.'); e.target.reset(); });
 backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+function showPage(pageId) {
+    document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+    const targetView = document.getElementById('view-' + pageId);
+    if (targetView) {
+        targetView.classList.add('active');
+        targetView.querySelectorAll('.reveal').forEach(el => {
+            el.classList.remove('visible');
+            observer.observe(el);
+        });
+    }
+    window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('[data-page]').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const page = this.getAttribute('data-page');
+        showPage(page);
+        if (mobileMenu.classList.contains('active')) {
+            toggleMenu();
+        }
+    });
+});
+
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
 const ratingDisplay = document.querySelector('.rating-display');
-if (ratingDisplay) { const ratingObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { animateRatingBars(); ratingObserver.unobserve(entry.target); } }); }, { threshold: 0.3 }); ratingObserver.observe(ratingDisplay); }
-document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { const target = document.querySelector(this.getAttribute('href')); if (target && this.getAttribute('href') !== '#') { e.preventDefault(); window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' }); } }); });
+if (ratingDisplay) { 
+    const ratingObserver = new IntersectionObserver((entries) => { 
+        entries.forEach(entry => { 
+            if (entry.isIntersecting) { 
+                animateRatingBars(); 
+                ratingObserver.unobserve(entry.target); 
+            } 
+        }); 
+    }, { threshold: 0.3 }); 
+    ratingObserver.observe(ratingDisplay); 
+}
 </script>
 </body>
 </html>
